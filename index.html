@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff7f4" />
+  <meta name="description" content="A sincere apology and 1,000 ways of saying I'm sorry." />
+  <title>Shruti, I'm Sorry — A Message From Me</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fffaf7;
+      --paper-deep: #fff1ed;
+      --ink: #382b32;
+      --muted: #806d75;
+      --rose: #bd6279;
+      --rose-dark: #91465d;
+      --rose-soft: #f8dfe5;
+      --line: rgba(145, 70, 93, .15);
+      --white: rgba(255, 255, 255, .78);
+      --shadow: 0 24px 70px rgba(105, 56, 71, .12);
+      --radius-xl: 30px;
+      --radius-lg: 20px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 8% 8%, rgba(248, 210, 220, .72), transparent 28rem),
+        radial-gradient(circle at 94% 28%, rgba(255, 224, 205, .72), transparent 26rem),
+        linear-gradient(145deg, var(--paper), var(--paper-deep));
+      font-family: ui-rounded, "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+    }
+
+    button { font: inherit; }
+    button:focus-visible, a:focus-visible {
+      outline: 3px solid rgba(189, 98, 121, .45);
+      outline-offset: 4px;
+    }
+
+    .page-shell {
+      width: min(100% - 36px, 980px);
+      margin: 0 auto;
+      padding: 42px 0 56px;
+    }
+
+    .topline {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin-bottom: 22px;
+      color: var(--rose-dark);
+      font-size: .77rem;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .topline .heart { font-size: 1rem; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(30px, 7vw, 74px) clamp(22px, 7vw, 76px);
+      border: 1px solid rgba(255,255,255,.85);
+      border-radius: var(--radius-xl);
+      background: var(--white);
+      box-shadow: var(--shadow);
+      text-align: center;
+      isolation: isolate;
+    }
+
+    .hero::before, .hero::after {
+      position: absolute;
+      z-index: -1;
+      width: 210px;
+      height: 210px;
+      border: 1px solid rgba(189, 98, 121, .12);
+      border-radius: 50%;
+      content: "";
+    }
+    .hero::before { top: -125px; left: -95px; box-shadow: 0 0 0 24px rgba(248,223,229,.28), 0 0 0 48px rgba(248,223,229,.17); }
+    .hero::after { right: -120px; bottom: -145px; box-shadow: 0 0 0 24px rgba(255,226,211,.25), 0 0 0 48px rgba(255,226,211,.14); }
+
+    .small-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,.7);
+      color: var(--rose-dark);
+      font-size: .78rem;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 20px 0 12px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(3rem, 9vw, 5.8rem);
+      font-weight: 500;
+      letter-spacing: -.055em;
+      line-height: .98;
+    }
+
+    .hero-subtitle {
+      max-width: 560px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: clamp(1rem, 2.4vw, 1.14rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 11px;
+      margin-top: 30px;
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 19px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 750;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary {
+      color: white;
+      background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+      box-shadow: 0 10px 22px rgba(145, 70, 93, .2);
+    }
+    .button-primary:hover { box-shadow: 0 14px 26px rgba(145, 70, 93, .26); }
+    .button-secondary {
+      border-color: var(--line);
+      color: var(--rose-dark);
+      background: rgba(255,255,255,.82);
+    }
+
+    .section {
+      margin-top: 24px;
+      padding: clamp(24px, 5vw, 44px);
+      border: 1px solid rgba(255,255,255,.9);
+      border-radius: var(--radius-xl);
+      background: rgba(255,255,255,.72);
+      box-shadow: 0 15px 45px rgba(105, 56, 71, .07);
+    }
+
+    .section-heading {
+      margin: 0 0 7px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.8rem, 5vw, 2.7rem);
+      font-weight: 500;
+      letter-spacing: -.035em;
+      line-height: 1.15;
+    }
+
+    .section-intro {
+      margin: 0 0 24px;
+      color: var(--muted);
+    }
+
+    .letter {
+      padding: clamp(21px, 4vw, 34px);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, rgba(255,247,244,.94), rgba(255,255,255,.9));
+      font-size: 1.04rem;
+    }
+    .letter p { margin: 0 0 15px; }
+    .letter p:last-child { margin-bottom: 0; }
+    .signature {
+      margin-top: 21px !important;
+      color: var(--rose-dark);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.35rem;
+      font-style: italic;
+    }
+
+    .promise-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .promise {
+      padding: 17px 15px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255,255,255,.72);
+    }
+    .promise-icon { display: block; margin-bottom: 7px; font-size: 1.25rem; }
+    .promise strong { display: block; margin-bottom: 3px; font-size: .94rem; }
+    .promise span { color: var(--muted); font-size: .84rem; }
+
+    .apology-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin: 19px 0 18px;
+    }
+    .counter {
+      margin-left: auto;
+      color: var(--muted);
+      font-size: .88rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .apology-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .apology-item {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      min-height: 76px;
+      padding: 14px 15px;
+      border: 1px solid rgba(145, 70, 93, .11);
+      border-radius: 15px;
+      background: rgba(255,255,255,.8);
+      color: #59454e;
+      font-size: .91rem;
+      overflow-wrap: anywhere;
+      animation: rise .35s both;
+    }
+    .apology-number {
+      flex: 0 0 auto;
+      color: var(--rose);
+      font-size: .76rem;
+      font-weight: 850;
+      font-variant-numeric: tabular-nums;
+    }
+    .empty-state {
+      padding: 24px;
+      border: 1px dashed var(--line);
+      border-radius: 16px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .gentle-note {
+      margin: 19px 0 0;
+      padding: 14px 16px;
+      border-left: 3px solid #d99aaa;
+      border-radius: 0 12px 12px 0;
+      background: rgba(248, 223, 229, .42);
+      color: #715b64;
+      font-size: .9rem;
+    }
+
+    .kitten-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      margin: 24px auto 0;
+      max-width: 330px;
+    }
+    .kitten {
+      display: inline-block;
+      font-size: clamp(4.2rem, 12vw, 6rem);
+      line-height: 1.15;
+      transform-origin: 50% 90%;
+      animation: kitten-bounce 1.8s ease-in-out infinite;
+      filter: drop-shadow(0 9px 5px rgba(105,56,71,.12));
+      user-select: none;
+    }
+    .kitten-bubble {
+      position: relative;
+      padding: 9px 15px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #fff;
+      color: var(--rose-dark);
+      font-size: .9rem;
+      font-weight: 750;
+      box-shadow: 0 8px 22px rgba(105,56,71,.08);
+    }
+    .kitten-bubble::after {
+      position: absolute;
+      top: -6px;
+      left: calc(50% - 6px);
+      width: 11px;
+      height: 11px;
+      content: "";
+      background: #fff;
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+      transform: rotate(45deg);
+    }
+    @keyframes kitten-bounce {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-11px) rotate(4deg); }
+    }
+    .sorry-wall {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+      gap: 8px;
+      max-height: 520px;
+      overflow: auto;
+      padding: 5px 3px 10px;
+      scrollbar-color: #e6b4c1 transparent;
+    }
+    .sorry-word {
+      padding: 8px 10px;
+      border: 1px solid rgba(145,70,93,.11);
+      border-radius: 13px;
+      background: rgba(255,255,255,.84);
+      color: var(--rose-dark);
+      text-align: center;
+      font-weight: 750;
+      font-size: .9rem;
+      animation: rise .35s both;
+    }
+
+    footer {
+      padding: 27px 12px 0;
+      color: var(--muted);
+      font-size: .82rem;
+      text-align: center;
+    }
+
+    .toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 10;
+      max-width: min(360px, calc(100vw - 36px));
+      padding: 12px 16px;
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 13px;
+      background: #49333d;
+      color: white;
+      box-shadow: 0 12px 30px rgba(40,20,29,.2);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: opacity .2s ease, transform .2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(7px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 700px) {
+      .page-shell { width: min(100% - 22px, 980px); padding-top: 22px; }
+      .hero { border-radius: 23px; }
+      .section { margin-top: 14px; border-radius: 22px; }
+      .promise-grid { grid-template-columns: 1fr; }
+      .promise { display: grid; grid-template-columns: 30px 1fr; column-gap: 8px; align-items: center; }
+      .promise-icon { grid-row: span 2; margin: 0; }
+      .apology-list { grid-template-columns: 1fr; }
+      .counter { width: 100%; margin-left: 0; }
+      .button { flex: 1 1 auto; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-shell">
+    <div class="topline"><span class="heart" aria-hidden="true">♡</span> A message for Shruti</div>
+
+    <header class="hero">
+      <span class="small-label"><span aria-hidden="true">✦</span> Something I should have said sooner</span>
+      <h1>Shruti, I'm sorry.</h1>
+      <p class="hero-subtitle">Not to defend what happened. Not to make you feel guilty. Just to take responsibility and say that you deserved better from me.</p>
+      <div class="hero-actions">
+        <button class="button button-primary" id="readLetterBtn" type="button">Read my apology <span aria-hidden="true">↓</span></button>
+        <button class="button button-secondary" id="copyLetterBtn" type="button"><span aria-hidden="true">♡</span> Copy my message</button>
+      </div>
+      <div class="kitten-stage" aria-label="A little animated kitten representing me">
+        <span class="kitten" role="img" aria-label="Cute kitten">🐱</span>
+        <div class="kitten-bubble">Hi Shruti… I'm his tiny sorry-meow-nager. 🐾</div>
+        <small style="color:var(--muted)">He sent me to make you smile. I also told him to listen next time.</small>
+      </div>
+    </header>
+
+    <section class="section" id="apology" aria-labelledby="apologyTitle">
+      <h2 class="section-heading" id="apologyTitle">You deserved to be heard.</h2>
+      <p class="section-intro">I have thought about what happened, and I want to be clear about what I am apologising for.</p>
+
+      <div class="letter" id="mainLetter">
+        <p>Dear Shruti,</p>
+        <p>I'm genuinely sorry for pressuring you to come on the trek. I was excited about the plan and got carried away, but that is not an excuse. I should have listened to you, respected how you felt, and accepted your decision instead of pushing you to come.</p>
+        <p>I'm also sorry that you're dealing with leg pain, eye irritation, and sun-related skin irritation now. I hope you can rest, feel comfortable, and recover soon. I don't want to assume what caused each symptom or make you feel that you have to reassure me.</p>
+        <p>You do not owe me an immediate reply, and you do not have to forgive me just because I said sorry. I understand that my actions may have upset you. I will respect your comfort and your decisions next time, even when they are different from what I planned.</p>
+        <p>I should have made sure the day felt good for both of us. I'm sorry I didn't. I mean this, and I will try to show it through my actions rather than just repeating the words.</p>
+        <p class="signature">I'm truly sorry. ♡</p>
+      </div>
+
+      <div class="promise-grid" aria-label="What I will do differently">
+        <div class="promise"><span class="promise-icon" aria-hidden="true">♡</span><strong>Listen first</strong><span>I will listen instead of trying to change your mind.</span></div>
+        <div class="promise"><span class="promise-icon" aria-hidden="true">🌿</span><strong>Respect your limits</strong><span>Your comfort and health come before my plans.</span></div>
+        <div class="promise"><span class="promise-icon" aria-hidden="true">🤍</span><strong>No pressure</strong><span>You can say no without having to explain yourself.</span></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="thousandTitle">
+      <h2 class="section-heading" id="thousandTitle">1,000 little sorrys. ♡</h2>
+      <p class="section-intro">No big dramatic words here. Just 1,000 simple sorrys, because one didn't feel enough.</p>
+      <div class="sorry-wall" id="sorryWall" aria-label="One thousand sorry messages"></div>
+      <p class="gentle-note">And beyond all these sorrys, I know what matters is respecting your choices and showing you through my actions. Take your time, Shruti. No pressure to reply. ♡</p>
+    </section>
+
+    <footer>For Shruti, with sincerity. No pressure to reply. ♡</footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const sorryWall = document.getElementById('sorryWall');
+    const fragment = document.createDocumentFragment();
+    for (let i = 0; i < 1000; i += 1) {
+      const sorry = document.createElement('div');
+      sorry.className = 'sorry-word';
+      sorry.textContent = 'Sorry, Shruti ♡';
+      sorry.style.animationDelay = `${(i % 25) * 12}ms`;
+      fragment.appendChild(sorry);
+    }
+    sorryWall.appendChild(fragment);
+
+    const mainMessage = `Dear Shruti,
+
+I'm genuinely sorry for pressuring you to come on the trek. I was excited about the plan and got carried away, but that is not an excuse. I should have listened to you, respected how you felt, and accepted your decision instead of pushing you to come.
+
+I'm also sorry that you're dealing with leg pain, eye irritation, and sun-related skin irritation now. I hope you can rest, feel comfortable, and recover soon.
+
+You do not owe me an immediate reply, and you do not have to forgive me just because I said sorry. I will respect your comfort and your decisions next time. I'm truly sorry. ♡`;
+
+    document.getElementById('readLetterBtn').addEventListener('click', () => {
+      document.getElementById('apology').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    document.getElementById('copyLetterBtn').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(mainMessage);
+        const button = document.getElementById('copyLetterBtn');
+        const oldText = button.innerHTML;
+        button.textContent = 'Copied with love ♡';
+        setTimeout(() => button.innerHTML = oldText, 2200);
+      } catch {
+        window.prompt('Copy this message:', mainMessage);
+      }
+    });
+  </script>
+</body>
+</html>
